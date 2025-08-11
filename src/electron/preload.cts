@@ -1,19 +1,22 @@
-import electron from "electron";
+import { contextBridge, ipcRenderer } from "electron";
 
-electron.contextBridge.exposeInMainWorld("electron", {
-    subscribeStatistics: (callback) =>
-        ipcOn("statistics", stats => {
-            callback(stats);
-        }),
-    getStaticData: () => ipcInvoke("getStaticData")
-} satisfies Window['electron'])
+contextBridge.exposeInMainWorld("electron", {
+  signup: (email: string, password: string, role: string) =>
+    ipcRenderer.invoke("signup", { email, password, role }),
 
-function ipcInvoke<Key extends keyof EventPayloadMapping>(key: Key): Promise<EventPayloadMapping[Key]> {
-    return electron.ipcRenderer.invoke(key);
-}
+  login: (email: string, password: string) =>
+    ipcRenderer.invoke("login", { email, password }),
 
-function ipcOn<Key extends keyof EventPayloadMapping>(key: Key, callback: (payload: EventPayloadMapping[Key]) => void) {
-    const cb = (_: Electron.IpcRendererEvent, payload: any) => callback(payload)
-    electron.ipcRenderer.on(key, cb);
-    return () => electron.ipcRenderer.off(key, cb)
-}
+  addStudent: (student: {
+    fullName: string;
+    dob: string;
+    age: number;
+    contact: string;
+    schoolOrCollege: string;
+    occupation: string;
+    hasDisease: boolean;
+    tshirtNo: number;
+  }) => ipcRenderer.invoke("addStudent", student),
+
+  getAllStudents:()=>ipcRenderer.invoke("getAllStudents")
+});
