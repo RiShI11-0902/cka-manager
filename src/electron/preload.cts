@@ -18,5 +18,15 @@ contextBridge.exposeInMainWorld("electron", {
     tshirtNo: number;
   }) => ipcRenderer.invoke("addStudent", student),
 
-  getAllStudents:()=>ipcRenderer.invoke("getAllStudents")
+  getAllStudents: () => ipcRenderer.invoke("getAllStudents"),
+
+  addProduct: (product: {
+    name: string;
+    description: string;
+    size: string;
+    color: string;
+    product_id: string;
+  }) => ipcRenderer.invoke("addProduct", product),
+
+  getAllProducts: () => ipcRenderer.invoke("getAllProducts"),
 });

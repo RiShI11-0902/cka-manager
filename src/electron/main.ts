@@ -11,6 +11,8 @@ import {
   deleteStudent,
 } from "../../database/student.js";
 
+import { addProduct, getAllProducts } from "../../database/products.js";
+
 app.on("ready", () => {
   const mainWindow = new BrowserWindow({
     // Shouldn't add contextIsolate or nodeIntegration because of security vulnerabilities
@@ -44,4 +46,12 @@ app.on("ready", () => {
   ipcMainHandle("addStudent", (_, studentData) => addStudent(studentData));
 
   ipcMainHandle("getAllStudents", () => getAllStudents());
+
+  ipcMainHandle("addProduct", (_, productData: any) => {
+    return addProduct(productData);
+  });
+
+  ipcMainHandle("getAllProducts", () => {
+    return getAllProducts();
+  });
 });

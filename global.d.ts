@@ -5,7 +5,7 @@ declare global {
     electron: Window["electron"] & {
       signup: (email: string, password: string) => Promise<any>;
       login: (email: string, password: string) => Promise<any>;
-      getAllStudents:()=>Promise<any>;
+      getAllStudents: () => Promise<any>;
       addStudent: (student: {
         fullName: string;
         dob: string;
@@ -15,6 +15,15 @@ declare global {
         occupation: string;
         hasDisease: boolean;
         tshirtNo: number;
+      }) => Promise<any>;
+
+      getAllProductsts: () => Promise<any>;
+      addProduct: (student: {
+        name: string;
+        description: string;
+        size: string;
+        color: string;
+        product_id: string;
       }) => Promise<any>;
     };
   }

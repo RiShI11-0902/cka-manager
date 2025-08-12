@@ -3,13 +3,13 @@ import { ColumnDef } from "@tanstack/react-table"
 import { useNavigate } from "react-router-dom"
 import { Button } from "../ui/button"
 import AddProductDialog from "./add-product"
+import { useEffect, useState } from "react"
 
 // Product type (each row is now a full product variant)
 export type Product = {
   name: string
   description: string
   size: "S" | "M" | "L" | "XL"
-  rate: string
   color?: string
   product_id: string
   quantity?: number
@@ -22,7 +22,6 @@ export const columns: ColumnDef<Product>[] = [
   { accessorKey: "product_id", header: "Product ID" },
   { accessorKey: "size", header: "Size" },
   { accessorKey: "color", header: "Color" },
-  { accessorKey: "rate", header: "Rate" },
 ]
 
 // Products (each entry is unique)
@@ -32,7 +31,6 @@ const products: Product[] = [
     description: "Comfortable winter gloves",
     size: "S",
     color: "Red",
-    rate: "150",
     product_id: "G-R-S",
   },
   {
@@ -40,7 +38,6 @@ const products: Product[] = [
     description: "Comfortable winter gloves",
     size: "M",
     color: "Red",
-    rate: "160",
     product_id: "G-R-M",
   },
   {
@@ -48,7 +45,6 @@ const products: Product[] = [
     description: "Comfortable winter gloves",
     size: "L",
     color: "Red",
-    rate: "170",
     product_id: "G-R-L",
   },
   {
@@ -56,7 +52,6 @@ const products: Product[] = [
     description: "Comfortable winter gloves",
     size: "S",
     color: "Blue",
-    rate: "150",
     product_id: "G-B-S",
   },
   {
@@ -64,7 +59,6 @@ const products: Product[] = [
     description: "Comfortable winter gloves",
     size: "M",
     color: "Blue",
-    rate: "160",
     product_id: "G-B-M",
   },
   {
@@ -72,21 +66,18 @@ const products: Product[] = [
     description: "Protective shin guards",
     size: "M",
     color: "Red",
-    rate: "250",
     product_id: "SG-R-M",
   },
   {
     name: "Karate Uniform",
     description: "Cotton karate uniform",
     size: "M",
-    rate: "350",
     product_id: "KU-M",
   },
   {
     name: "Chest Guard",
     description: "Protective chest gear",
     size: "L",
-    rate: "420",
     product_id: "CG-L",
   },
   // Add the rest similarly...
@@ -95,6 +86,17 @@ const products: Product[] = [
 // Component
 export default function ProductsTable() {
   const navigate = useNavigate()
+  const [products, setProducts] = useState([])
+
+  const getProducts = async () => {
+    const { products } = await window.electron.getAllProducts()
+    setProducts(products)
+  }
+
+  useEffect(() => {
+    getProducts()
+  }, [])
+
 
   return (
     <div className="p-5 space-y-5">

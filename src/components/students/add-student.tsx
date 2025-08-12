@@ -21,7 +21,7 @@ export type Student = {
   contact: string
   schoolOrCollege: string
   occupation: string
-  hasDisease: boolean
+  hasDisease: string
   tshirtNo: number
 }
 
@@ -35,7 +35,7 @@ export default function AddStudent() {
     contact: "",
     schoolOrCollege: "",
     occupation: "",
-    hasDisease: false,
+    hasDisease: "",
     tshirtNo: 0
   })
 
@@ -55,7 +55,7 @@ export default function AddStudent() {
       contact: "",
       schoolOrCollege: "",
       occupation: "",
-      hasDisease: false,
+      hasDisease: "",
       tshirtNo: 0
     })
   }
@@ -137,9 +137,9 @@ export default function AddStudent() {
 
               <div className="flex items-center space-x-2">
                 <Label htmlFor="disease">Any Disease?</Label>
-                <Textarea id="occupation"
-                  value={form.occupation}
-                  onChange={e => handleChange("occupation", e.target.value)}/>
+                <Textarea id="hasDisease"
+                  value={form.hasDisease}
+                  onChange={e => handleChange("hasDisease", e.target.value)}/>
               </div>
 
               <div className="flex items-center space-x-2">
