@@ -1,21 +1,25 @@
 export function createSchema(db: any) {
   db.serialize(() => {
-    db.run(`
+    db.run(
+      `
       CREATE TABLE IF NOT EXISTS users (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         email TEXT UNIQUE,
         password TEXT,
         role TEXT
       )
-    `, (err: any) => {
-      if (err) {
-        console.error("Error creating table:", err.message);
-      } else {
-        console.log("Users table ready.");
+    `,
+      (err: any) => {
+        if (err) {
+          console.error("Error creating table:", err.message);
+        } else {
+          console.log("Users table ready.");
+        }
       }
-    });
+    );
 
-    db.run(`
+    db.run(
+      `
             CREATE TABLE IF NOT EXISTS students (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 fullName TEXT NOT NULL,
@@ -27,13 +31,34 @@ export function createSchema(db: any) {
                 hasDisease INTEGER NOT NULL, -- store boolean as 0/1
                 tshirtNo INTEGER NOT NULL
             )
-        `, (err: any) => {
-            if (err) {
-                console.error("Error creating students table:", err.message);
-            } else {
-                console.log("Students table ready.");
-            }
-    });
+        `,
+      (err: any) => {
+        if (err) {
+          console.error("Error creating students table:", err.message);
+        } else {
+          console.log("Students table ready.");
+        }
+      }
+    );
+
+    db.run(
+      `
+        CREATE TABLE IF NOT EXISTS products (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        description TEXT NOT NULL,
+        size TEXT CHECK(size IN ('S', 'M', 'L', 'XL')) NOT NULL,
+        color TEXT CHECK(color IN ('Red', 'Blue')),
+        product_id TEXT UNIQUE NOT NULL,
+        quantity INTEGER DEFAULT 0
+      )`,
+      (err: any) => {
+        if (err) {
+          console.error("Error creating students table:", err.message);
+        } else {
+          console.log("Product table ready.");
+        }
+      }
+    );
   });
-  
 }

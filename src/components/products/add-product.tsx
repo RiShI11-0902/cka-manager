@@ -9,8 +9,7 @@ export type Product = {
   name: string
   description: string
   size: "S" | "M" | "L" | "XL"
-  rate: string
-  color?: string
+  color?: "Red" | "Blue"
   product_id: string
   quantity?: number
 }
@@ -20,11 +19,14 @@ export default function AddProductDialog() {
   const [form, setForm] = useState<Omit<Product, "product_id">>({
     name: "",
     description: "",
-    rate: "",
     size: "M",
-    color: "",
+    color: "Red",
     quantity: 0,
   })
+
+
+  console.log(window.electron);
+  
 
   const generateProductId = () => {
     const parts = [form.name[0]?.toUpperCase()]
@@ -38,6 +40,8 @@ export default function AddProductDialog() {
       ...form,
       product_id: generateProductId(),
     }
+
+    window.electron.addProduct(product)
     // onAdd(product)
     setOpen(false)
 
@@ -45,9 +49,8 @@ export default function AddProductDialog() {
     setForm({
       name: "",
       description: "",
-      rate: "",
       size: "M",
-      color: "",
+      color: "Red",
       quantity: 0,
     })
   }
@@ -71,36 +74,39 @@ export default function AddProductDialog() {
             <Label>Description</Label>
             <Input value={form.description} onChange={e => setForm({ ...form, description: e.target.value })} />
           </div>
-         
-         <div className="grid grid-cols-2 gap-2 gap-y-4">
-             <div>
-            <Label>Rate</Label>
-            <Input value={form.rate} onChange={e => setForm({ ...form, rate: e.target.value })} />
+
+          <div className="grid grid-cols-2 gap-2 gap-y-4">
+            <div>
+              <Label>Quantity</Label>
+              <Input
+                type="number"
+                value={form.quantity}
+                onChange={e => setForm({ ...form, quantity: Number(e.target.value) })}
+              />
+            </div>
+            <div>
+              <Label>Color (optional)</Label>
+              <Select value={form.size} onValueChange={val => setForm({ ...form, color: val as Product["color"] })}>
+                <SelectTrigger><SelectValue placeholder="Color" /></SelectTrigger>
+                <SelectContent>
+                  {["Red", "Blue"].map(color => (
+                    <SelectItem key={color} value={color}>{color}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="">
+              <Label>Size</Label>
+              <Select value={form.size} onValueChange={val => setForm({ ...form, size: val as Product["size"] })}>
+                <SelectTrigger><SelectValue placeholder="Size" /></SelectTrigger>
+                <SelectContent>
+                  {["S", "M", "L", "XL"].map(size => (
+                    <SelectItem key={size} value={size}>{size}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
           </div>
-          <div>
-            <Label>Quantity</Label>
-            <Input
-              type="number"
-              value={form.quantity}
-              onChange={e => setForm({ ...form, quantity: Number(e.target.value) })}
-            />
-          </div>
-          <div>
-            <Label>Color (optional)</Label>
-            <Input value={form.color} onChange={e => setForm({ ...form, color: e.target.value })} />
-          </div>
-          <div className="">
-            <Label>Size</Label>
-            <Select value={form.size} onValueChange={val => setForm({ ...form, size: val as Product["size"] })}>
-              <SelectTrigger><SelectValue placeholder="Size" /></SelectTrigger>
-              <SelectContent>
-                {["S", "M", "L", "XL"].map(size => (
-                  <SelectItem key={size} value={size}>{size}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-         </div>
 
           <div className="text-sm text-muted-foreground">
             Generated ID: <span className="font-mono">{generateProductId()}</span>

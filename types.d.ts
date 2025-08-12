@@ -43,6 +43,8 @@ type EventPayloadMapping = {
     login: { success: boolean; message: string }; // Response payload
     addStudent: { success: boolean; message: string, id: number }
     getAllStudents:{ success: boolean; message: string, students: any }
+    addProduct:{ success: boolean; message: string, id: number }
+    getAllProducts:{ success: boolean; message: string, products: any }
 }
 
 interface Window {
