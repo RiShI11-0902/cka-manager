@@ -1,3 +1,5 @@
+import { Vendor } from "@/components/vendors/vendors";
+
 export {};
 
 declare global {
@@ -5,6 +7,7 @@ declare global {
     electron: Window["electron"] & {
       signup: (email: string, password: string) => Promise<any>;
       login: (email: string, password: string) => Promise<any>;
+
       getAllStudents: () => Promise<any>;
       addStudent: (student: {
         fullName: string;
@@ -25,6 +28,10 @@ declare global {
         color: string;
         product_id: string;
       }) => Promise<any>;
+      getAllProductsId:() => Promise<any>;
+
+      addVendorWithPurchases:(vendor: Vendor) => Promise<any>;
+      getAllVendors:()=>Promise<any>;
     };
   }
 }

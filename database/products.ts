@@ -32,3 +32,15 @@ export function getAllProducts() : Promise<{ success: boolean; message: string, 
   });
 }
 
+export function getAllProductsId() : Promise<{ success: boolean; message: string, productsId: any }>{
+  return new Promise((resolve, reject) => {
+    db.all(`SELECT product_id FROM products`, [], (err, rows) => {
+      if (err) {
+        return reject({ success: false, message: err.message });
+      }
+      resolve({ success: true, message: "Products Fetched Successfully", productsId: rows });
+    });
+  });
+}
+
+

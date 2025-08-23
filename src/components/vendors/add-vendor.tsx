@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -21,9 +21,23 @@ const availableProducts = [
     "SG-B-L",
     "CG-L",
 ] // This should come from product inventory in real app
+type Purchase = Vendor["purchases"][number]
 
 export default function AddVendorPage() {
-    const navigate = useNavigate()
+    const [productsId, setProductsId] = useState<Purchase[]>([])
+
+    const getproductsId = async () => {
+        try {
+            const { productsId } = await window.electron.getAllProductsId()
+            setProductsId(productsId)
+        } catch (error) {
+            console.log(error);
+        }
+    }
+    useEffect(() => {
+        getproductsId()
+    }, [])
+
     const [vendor, setVendor] = useState<Omit<Vendor, "purchases">>({
         name: "",
         email: "",
@@ -58,15 +72,18 @@ export default function AddVendorPage() {
         setPurchases(prev => [...prev, { product_id: "", quantity: 1, rate: 0, total: 0 }])
     }
 
-    const handleSubmit = () => {
-        const fullVendor: Vendor = {
-            ...vendor,
-            purchases,
-        }
+    const handleSubmit = async () => {
+        try {
+            const fullVendor: Vendor = {
+                ...vendor,
+                purchases,
+            }
 
-        console.log("📦 Vendor to Save:", fullVendor)
-        // Send this to backend or persist
-        navigate("/vendors")
+            await window.electron.addVendorWithPurchases(fullVendor)
+            // Send this to backend or persist
+        } catch (error) {
+            console.log(error);
+        }
     }
 
     return (
@@ -116,11 +133,11 @@ export default function AddVendorPage() {
                                         onChange={e => handlePurchaseChange(idx, "product_id", e.target.value)}
                                     >
                                         <option value="">Select</option>
-                                        {availableProducts.map(pid => (
-                                            <option key={pid} value={pid}>
-                                                {pid}
+                                        {productsId?.map((id, index) => {
+                                            return <option key={index} value={id.product_id}>
+                                                {id.product_id}
                                             </option>
-                                        ))}
+                                        })}
                                     </select>
                                 </div>
                                 <div>

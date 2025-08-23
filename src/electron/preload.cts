@@ -17,7 +17,6 @@ contextBridge.exposeInMainWorld("electron", {
     hasDisease: boolean;
     tshirtNo: number;
   }) => ipcRenderer.invoke("addStudent", student),
-
   getAllStudents: () => ipcRenderer.invoke("getAllStudents"),
 
   addProduct: (product: {
@@ -27,6 +26,22 @@ contextBridge.exposeInMainWorld("electron", {
     color: string;
     product_id: string;
   }) => ipcRenderer.invoke("addProduct", product),
-
   getAllProducts: () => ipcRenderer.invoke("getAllProducts"),
+  getAllProductsId: () => ipcRenderer.invoke("getAllProductsId"),
+
+  addVendorWithPurchases: (vendor: {
+    name: string;
+    email: string;
+    address: string;
+    mobile: string;
+    date: string;
+    invoiceNo: string;
+    purchases: {
+      product_id: string;
+      quantity: number;
+      rate: number;
+      total: number;
+    }[];
+  }) => ipcRenderer.invoke("addVendorWithPurchases", vendor),
+  getAllVendors: () => ipcRenderer.invoke("getAllVendors"),
 });

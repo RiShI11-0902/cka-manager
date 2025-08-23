@@ -60,5 +60,48 @@ export function createSchema(db: any) {
         }
       }
     );
+
+    db.run(
+      `
+        CREATE TABLE IF NOT EXISTS vendors (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        name TEXT NOT NULL,
+        email TEXT,
+        address TEXT,
+        mobile TEXT,
+        date TEXT,
+        invoiceNo TEXT
+);
+`,
+      (err: any) => {
+        if (err) {
+          console.error("Error creating vendors table:", err.message);
+        } else {
+          console.log("Vendor table ready.");
+        }
+      }
+    );
+
+    db.run(
+      `
+        CREATE TABLE IF NOT EXISTS purchases (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        vendor_id INTEGER NOT NULL,
+        product_id TEXT NOT NULL,
+        quantity INTEGER NOT NULL,
+        rate REAL NOT NULL,
+        total REAL NOT NULL,
+        date TEXT DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY (vendor_id) REFERENCES vendors(id),
+        FOREIGN KEY (product_id) REFERENCES products(product_id)
+      )`,
+      (err: any) => {
+        if (err) {
+          console.error("Error creating students table:", err.message);
+        } else {
+          console.log("Product table ready.");
+        }
+      }
+    );
   });
 }

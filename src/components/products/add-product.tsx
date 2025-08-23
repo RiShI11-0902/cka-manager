@@ -22,11 +22,7 @@ export default function AddProductDialog() {
     size: "M",
     color: "Red",
     quantity: 0,
-  })
-
-
-  console.log(window.electron);
-  
+  })  
 
   const generateProductId = () => {
     const parts = [form.name[0]?.toUpperCase()]

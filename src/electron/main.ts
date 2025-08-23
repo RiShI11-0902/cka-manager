@@ -11,7 +11,15 @@ import {
   deleteStudent,
 } from "../../database/student.js";
 
-import { addProduct, getAllProducts } from "../../database/products.js";
+import {
+  addProduct,
+  getAllProducts,
+  getAllProductsId,
+} from "../../database/products.js";
+import {
+  addVendorWithPurchases,
+  getAllVendors,
+} from "../../database/vendorPurchase.js";
 
 app.on("ready", () => {
   const mainWindow = new BrowserWindow({
@@ -53,5 +61,17 @@ app.on("ready", () => {
 
   ipcMainHandle("getAllProducts", () => {
     return getAllProducts();
+  });
+
+  ipcMainHandle("getAllProductsId", () => {
+    return getAllProductsId();
+  });
+
+  ipcMainHandle("addVendorWithPurchases", (_, vendorData: any) => {
+    return addVendorWithPurchases(vendorData);
+  });
+
+  ipcMainHandle("getAllVendors", () => {
+    return getAllVendors();
   });
 });

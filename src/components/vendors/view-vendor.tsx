@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
 
-export default function ViewVendorDialog({ vendor }: { vendor: Vendor }) {
+export default function ViewVendorDialog({ vendor }: { vendor: Vendor }) {  
   return (
     <Dialog>
       <DialogTrigger asChild>
@@ -37,7 +37,7 @@ export default function ViewVendorDialog({ vendor }: { vendor: Vendor }) {
                 </tr>
               </thead>
               <tbody>
-                {vendor.purchases.map((p, idx) => (
+                {vendor?.purchases?.map((p, idx) => (
                   <tr key={idx} className="border-t">
                     <td className="p-1">{p.product_id}</td>
                     <td className="p-1">{p.quantity}</td>

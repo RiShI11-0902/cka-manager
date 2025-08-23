@@ -42,8 +42,6 @@ export default function AddStudent() {
   const handleChange = (key: keyof Student, value: string | boolean | number) => {
     setForm({ ...form, [key]: value })
   }  
-
-  console.log(window.electron);
   
   const handleSubmit = () => {
     setStudents(prev => [...prev, form])

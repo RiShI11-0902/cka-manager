@@ -44,7 +44,10 @@ type EventPayloadMapping = {
     addStudent: { success: boolean; message: string, id: number }
     getAllStudents:{ success: boolean; message: string, students: any }
     addProduct:{ success: boolean; message: string, id: number }
-    getAllProducts:{ success: boolean; message: string, products: any }
+    getAllProducts:{ success: boolean; message: string, products: any } 
+    getAllProductsId:{ success: boolean; message: string, productsId: any }
+    addVendorWithPurchases:{ success: boolean; message: string}
+    getAllVendors:{ success: boolean; message: string, vendors: any } 
 }
 
 interface Window {
